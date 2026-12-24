@@ -27,12 +27,12 @@
                 @foreach($fasilitas as $item)
                     <article class="h-full flex flex-col bg-surface border border-outline-subtle rounded-md overflow-hidden shadow-sm hover:border-accent hover:shadow-md transition-all duration-150">
                         <div class="w-full h-64 bg-primary-container overflow-hidden">
-                            <img src="{{ $item['gambar'] }}" alt="{{ $item['nama'] }}" class="w-full h-full object-cover" loading="lazy">
+                            <img src="{{ $item->image }}" alt="{{ $item->name }}" class="w-full h-full object-cover" loading="lazy">
                         </div>
                         <div class="p-gutter-lg flex flex-col gap-gutter-xs flex-1">
-                            <span class="material-symbols-outlined text-headline-sm text-accent" aria-hidden="true">{{ $item['ikon'] }}</span>
-                            <h3 class="font-title text-title-lg text-on-surface">{{ $item['nama'] }}</h3>
-                            <p class="text-body-md text-on-surface-variant">{{ $item['deskripsi'] }}</p>
+                            <span class="material-symbols-outlined text-headline-sm text-accent" aria-hidden="true">{{ $item->icon }}</span>
+                            <h3 class="font-title text-title-lg text-on-surface">{{ $item->name }}</h3>
+                            <p class="text-body-md text-on-surface-variant">{{ $item->description }}</p>
                         </div>
                     </article>
                 @endforeach

@@ -17,7 +17,7 @@ class HeroSlideController extends Controller
         $q = trim((string) $request->query('q', ''));
 
         $query = HeroSlide::query()
-            ->when($q, fn ($q) => $q->whereLike('title', '%'.$q.'%'));
+            ->when($q, fn ($q) => $q->whereILike('title', '%'.$q.'%'));
 
         $semua = $query->get()->filter(fn (HeroSlide $item) => $q === '' || Str::contains(Str::lower($item->title), Str::lower($q)));
 

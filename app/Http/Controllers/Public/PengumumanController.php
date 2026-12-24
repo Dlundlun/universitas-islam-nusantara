@@ -26,8 +26,8 @@ class PengumumanController extends Controller
         }
 
         if ($q) {
-            $query->whereLike('title', $q)
-                ->orWhereLike('excerpt', $q);
+            $query->whereILike('title', $q)
+                ->orWhereILike('excerpt', $q);
         }
 
         $pengumuman = $query->paginate(9)

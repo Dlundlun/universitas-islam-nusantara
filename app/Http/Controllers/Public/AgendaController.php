@@ -48,7 +48,7 @@ class AgendaController extends Controller
 
         $agenda = ReligiousEvent::published()
             ->orderedByStart()
-            ->when($q, fn ($q) => $q->whereLike('title', '%'.$q.'%')->orWhereLike('speaker', '%'.$q.'%'))
+            ->when($q, fn ($q) => $q->whereILike('title', '%'.$q.'%')->orWhereILike('speaker', '%'.$q.'%'))
             ->tap($filter)
             ->upcoming()
             ->paginate(9)

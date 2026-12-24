@@ -28,8 +28,8 @@ class BeritaController extends Controller
         }
 
         if ($q) {
-            $semua = $query->whereLike('title', $q)
-                ->orWhereLike('excerpt', $q)
+            $semua = $query->whereILike('title', $q)
+                ->orWhereILike('excerpt', $q)
                 ->get()
                 ->values();
         } else {

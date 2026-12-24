@@ -17,7 +17,7 @@ class SiteLinkController extends Controller
         $q = trim((string) $request->query('q', ''));
 
         $query = SiteLink::query()
-            ->when($q, fn ($q) => $q->whereLike('label', '%'.$q.'%'));
+            ->when($q, fn ($q) => $q->whereILike('label', '%'.$q.'%'));
 
         $semua = $query->get()->filter(fn (SiteLink $item) => $q === '' || Str::contains(Str::lower($item->label), Str::lower($q)));
 

@@ -17,7 +17,7 @@ class StudyProgramController extends Controller
         $q = trim((string) $request->query('q', ''));
 
         $query = StudyProgram::query()
-            ->when($q, fn ($q) => $q->whereLike('name', '%'.$q.'%'));
+            ->when($q, fn ($q) => $q->whereILike('name', '%'.$q.'%'));
 
         $semua = $query->get()->filter(fn (StudyProgram $item) => $q === '' || Str::contains(Str::lower($item->name), Str::lower($q)));
 

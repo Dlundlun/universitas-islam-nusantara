@@ -17,7 +17,7 @@ class FacilityController extends Controller
         $q = trim((string) $request->query('q', ''));
 
         $query = Facility::query()
-            ->when($q, fn ($q) => $q->whereLike('name', '%'.$q.'%'));
+            ->when($q, fn ($q) => $q->whereILike('name', '%'.$q.'%'));
 
         $semua = $query->get()->filter(fn (Facility $item) => $q === '' || Str::contains(Str::lower($item->name), Str::lower($q)));
 

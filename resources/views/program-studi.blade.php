@@ -28,14 +28,14 @@
                     <article class="h-full flex flex-col gap-gutter-sm p-gutter-lg rounded-md bg-surface-cream border border-outline-subtle hover:border-primary hover:bg-surface transition-colors duration-150">
                         <header class="flex items-center gap-gutter-md">
                             <div class="w-11 h-11 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
-                                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">{{ $prodi['ikon'] }}</span>
+                                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">{{ $prodi->icon ?: 'school' }}</span>
                             </div>
                             <div>
-                                <h3 class="font-title text-title-lg text-on-surface">{{ $prodi['nama'] }}</h3>
-                                <p class="text-body-sm text-on-surface-variant">{{ $prodi['fakultas'] }} • {{ $prodi['jenjang'] }}</p>
+                                <h3 class="font-title text-title-lg text-on-surface">{{ $prodi->name }}</h3>
+                                <p class="text-body-sm text-on-surface-variant">{{ $prodi->faculty }}{{ $prodi->degree ? ' • ' . $prodi->degree : '' }}</p>
                             </div>
                         </header>
-                        <p class="text-body-md text-on-surface-variant">{{ $prodi['deskripsi'] }}</p>
+                        <p class="text-body-md text-on-surface-variant">{{ $prodi->description }}</p>
                     </article>
                 @endforeach
             </div>
